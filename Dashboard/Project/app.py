@@ -1,12 +1,23 @@
 import streamlit as st
 import pandas as pd
 import joblib
+import os
 
 # ======================
 # Load artifacts
 # ======================
-model = joblib.load("early_screening_rf_model.pkl")
-feature_columns = joblib.load("feature_columns.pkl")
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+model_path = os.path.join(BASE_DIR, "early_screening_rf_model.pkl")
+feature_path = os.path.join(BASE_DIR, "feature_columns.pkl")
+
+@st.cache_resource
+def load_artifacts():
+    model = joblib.load(model_path)
+    features = joblib.load(feature_path)
+    return model, features
+
+model, feature_columns = load_artifacts()
 
 # ======================
 # Page config
