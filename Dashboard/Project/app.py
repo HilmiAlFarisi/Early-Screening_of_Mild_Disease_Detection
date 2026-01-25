@@ -2,6 +2,7 @@ import streamlit as st
 import pandas as pd
 import joblib
 import google.generativeai as genai  # Library untuk Gemini
+import os
 
 # ======================
 # Konfigurasi LLM Gemini
